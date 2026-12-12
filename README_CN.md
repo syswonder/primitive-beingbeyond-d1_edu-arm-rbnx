@@ -36,10 +36,15 @@
 
 ## 依赖与权限
 
+全新机器的环境搭建（conda 环境 `d1_edu_env`、pip 依赖和 BeingBeyond SDK wheel）统一在
+部署仓 [robot-beingbeyond-d1_edu](https://github.com/syswonder/robot-beingbeyond-d1_edu)
+完成（见其 README"环境搭建"）；本仓的 `scripts/build.sh` 只负责找到该环境。
+
 - Python **3.10**，需要 `beingbeyond_d1_edu_sdk`、`robonix_api`、`numpy`、`scipy`
-  和 `grpcio`（pip：`pip install -r requirements.txt`；SDK wheel 由厂商提供）。
+  和 `grpcio`（钉版见部署仓的 `requirements.txt`；SDK wheel 随部署仓分发，来源为厂商仓库
+  [BeingBeyond/Beingbeyond_D1_edu_nx](https://github.com/BeingBeyond/Beingbeyond_D1_edu_nx)）。
 - 串口权限：运行用户需能访问 `dev`（如 `dialout` 组或 udev 规则）。
-- `scripts/start.sh` 默认用 `$HOME/d1_edu_deploy/venv-py310/bin/python`；
+- `scripts/build.sh` / `start.sh` 默认用 `$HOME/miniconda3/envs/d1_edu_env/bin/python3`；
   可用 `D1_ARM_PYTHON`（及 `RBNX_BIN`）覆盖。
 
 ## 构建与运行

@@ -42,11 +42,18 @@ Fields, units, defaults and failure conditions are in `config.spec`. The essenti
 
 ## Dependencies and permissions
 
+Fresh-machine setup (conda env `d1_edu_env`, pip dependencies and the BeingBeyond SDK
+wheel) is centralized in the deployment repo
+[robot-beingbeyond-d1_edu](https://github.com/syswonder/robot-beingbeyond-d1_edu):
+follow its README (Environment setup); this package's `scripts/build.sh` only locates that env.
+
 - Python **3.10** with `beingbeyond_d1_edu_sdk`, `robonix_api`, `numpy`, `scipy`
-  and `grpcio` (pip: `pip install -r requirements.txt`; the SDK wheel is provided by the vendor).
+  and `grpcio` (pinned in the deployment repo's `requirements.txt`; the SDK wheel ships with that repo,
+  sourced from the vendor repo
+  [BeingBeyond/Beingbeyond_D1_edu_nx](https://github.com/BeingBeyond/Beingbeyond_D1_edu_nx)).
 - Serial permissions: the user must have access to `dev` (e.g. `dialout` group or
   a udev rule).
-- `scripts/start.sh` defaults to `$HOME/d1_edu_deploy/venv-py310/bin/python`;
+- `scripts/build.sh` / `start.sh` default to `$HOME/miniconda3/envs/d1_edu_env/bin/python3`;
   override with `D1_ARM_PYTHON` (and `RBNX_BIN` for the `rbnx` binary).
 
 ## Build and run
